@@ -2,16 +2,12 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Throughline',
-  description: 'AI-powered writing assistant',
+  description: 'Creative writing with live inspiration',
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="ivory" suppressHydrationWarning>
       <body>{children}</body>
     </html>
   )
