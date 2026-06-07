@@ -33,19 +33,19 @@ export default function Home() {
     // Reset idle fallback
     if (idleRef.current) clearTimeout(idleRef.current)
     idleRef.current = setTimeout(() => triggerSearch(lastContentRef.current), IDLE_REFRESH_MS)
-  }, [])
+  }, [search])
 
   const handleHighlight = useCallback((selection: string, actionType: 'echoes' | 'expand' | 'theme') => {
     search('/api/search/highlight', { content: lastContentRef.current, selection, actionType })
-  }, [])
+  }, [search])
 
   const handleRefresh = useCallback(() => {
     triggerSearch(lastContentRef.current)
-  }, [])
+  }, [search])
 
   const handleNodeClick = useCallback((label: string) => {
     search('/api/search/highlight', { content: lastContentRef.current, selection: label, actionType: 'theme' })
-  }, [])
+  }, [search])
 
   // Cleanup timers
   useEffect(() => () => {
