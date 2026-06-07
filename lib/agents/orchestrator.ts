@@ -44,9 +44,13 @@ export async function* orchestrate(req: SearchRequest): AsyncGenerator<SSEEvent>
 
   yield { type: 'passages', data: dedupe(allPassages) }
 
+  let unsplashResult: import('../types').ImageResult[] | null = null
+
   if (claudeResult?.imageQuery) {
-    const images = await withTimeout(fetchImages(claudeResult.imageQuery), 4000)
-    if (images) yield { type: 'imagery', data: images }
+    unsplashResult = await withTimeout(fetchImages(claudeResult.imageQuery), 4000)
+    if (unsplashResult && unsplashResult.length > 0) {
+      yield { type: 'imagery', data: unsplashResult }
+    }
   }
 
   if (claudeResult?.moodPalette) {
@@ -57,6 +61,7 @@ export async function* orchestrate(req: SearchRequest): AsyncGenerator<SSEEvent>
     claudeResult,
     tavilyResult.status === 'fulfilled' ? tavilyResult.value : null,
     vectorResult.status === 'fulfilled' ? vectorResult.value : null,
+    unsplashResult,
   ].filter(Boolean).length
 
   yield {
