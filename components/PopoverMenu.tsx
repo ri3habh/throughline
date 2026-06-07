@@ -2,6 +2,7 @@
 
 import { BubbleMenu } from '@tiptap/react/menus'
 import type { Editor } from '@tiptap/react'
+import type { CSSProperties } from 'react'
 
 interface Props {
   editor: Editor
@@ -14,7 +15,7 @@ export function PopoverMenu({ editor, onAction }: Props) {
     return editor.state.doc.textBetween(from, to, ' ')
   }
 
-  const btn: React.CSSProperties = {
+  const btn: CSSProperties = {
     fontSize: 11, color: 'var(--text-primary)', padding: '4px 9px',
     borderRadius: 5, cursor: 'pointer', letterSpacing: 0.2,
     transition: 'background 0.15s',

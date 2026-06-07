@@ -4,7 +4,7 @@ function makeBlockMark(name: string, label: string) {
   return Node.create({
     name,
     group: 'block',
-    content: 'inline*',
+    content: 'block+',
     parseHTML() {
       return [{ tag: `div[data-type="${name}"]` }]
     },
@@ -12,7 +12,6 @@ function makeBlockMark(name: string, label: string) {
       return ['div', mergeAttributes(HTMLAttributes, { 'data-type': name, style: 'position:relative' }),
         ['span', {
           style: 'position:absolute;left:-56px;top:0;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);',
-          contenteditable: 'false',
         }, label],
         ['p', 0],
       ]
