@@ -1,0 +1,32 @@
+/* Default (ivory) applied to :root so the page works before JS sets data-theme */
+:root,
+[data-theme="ivory"] {
+  --bg:           #F5F0E8;
+  --surface:      #FFFDF7;
+  --border:       #DDD4C0;
+  --text-primary: #3A2E25;
+  --text-muted:   #9B8B7A;
+  --accent:       #C4A882;
+  --accent-light: #E8D8B8;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+[data-theme="mist"] {
+  --bg:           #EDEEF2;
+  --surface:      #F7F8FA;
+  --border:       #D8DAE4;
+  --text-primary: #343A52;
+  --text-muted:   #8A8FA8;
+  --accent:       #9AA0BF;
+  --accent-light: #D8DCF0;
+}
+
+[data-theme="dusk"] {
+  --bg:           #1C1A24;
+  --surface:      #221F2E;
+  --border:       #2E2A3A;
+  --text-primary: #C8C2D8;
+  --text-muted:   #7A7490;
+  --accent:       #6B5F90;
+  --accent-light: #3A2E50;
+}
