@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk'
-import { SearchRequest, ClaudeSourceResult, ConceptNode, ConceptEdge } from '../../types'
+import { SearchRequest, ClaudeSourceResult } from '../../types'
 
 let client: Anthropic | null = null
 function getClient() {
@@ -61,6 +61,17 @@ Rules:
     messages: [{ role: 'user', content: prompt }],
   })
 
+  if (!message.content || message.content.length === 0) {
+    throw new Error('Claude source: empty response')
+  }
   const text = message.content[0].type === 'text' ? message.content[0].text : ''
-  return JSON.parse(text) as ClaudeSourceResult
+  if (!text) {
+    throw new Error('Claude source: no text content in response')
+  }
+
+  try {
+    return JSON.parse(text) as ClaudeSourceResult
+  } catch (error) {
+    throw new Error(`Claude source: failed to parse response JSON — ${error instanceof Error ? error.message : String(error)}`)
+  }
 }
