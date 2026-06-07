@@ -4,15 +4,13 @@ import { chunkText } from '@/lib/editor/extract'
 import { embed } from '@/lib/agents/sources/voyage'
 import { randomUUID } from 'crypto'
 
-async function extractText(file: File): Promise<string> {
-  const buffer = Buffer.from(await file.arrayBuffer())
-  if (file.name.endsWith('.pdf')) {
+async function extractText(buffer: Buffer, filename: string): Promise<string> {
+  if (filename.endsWith('.pdf')) {
     const { PDFParse } = await import('pdf-parse')
     const pdfDocument = new PDFParse({ data: buffer })
-    const result = await pdfDocument.getText()
-    return result.text
+    return (await pdfDocument.getText()).text
   }
-  if (file.name.endsWith('.docx')) {
+  if (filename.endsWith('.docx')) {
     const mammoth = (await import('mammoth')).default
     return (await mammoth.extractRawText({ buffer })).value
   }
@@ -26,7 +24,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const buffer = Buffer.from(await file.arrayBuffer())
-    const text = await extractText(file)
+    const text = await extractText(buffer, file.name)
     const documentId = randomUUID()
 
     await db.query(

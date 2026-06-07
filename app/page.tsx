@@ -16,6 +16,8 @@ export default function Home() {
   const [showUpload, setShowUpload] = useState(false)
   const { state, search, toggleLock } = useSearch()
 
+  const [wordCount, setWordCount] = useState(0)
+
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const idleRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const lastContentRef = useRef('')
@@ -27,6 +29,7 @@ export default function Home() {
 
   const handleContentChange = useCallback((text: string) => {
     lastContentRef.current = text
+    setWordCount(text.trim() ? text.trim().split(/\s+/).length : 0)
     // Debounced trigger
     if (debounceRef.current) clearTimeout(debounceRef.current)
     debounceRef.current = setTimeout(() => triggerSearch(text), DEBOUNCE_MS)
@@ -52,8 +55,6 @@ export default function Home() {
     if (debounceRef.current) clearTimeout(debounceRef.current)
     if (idleRef.current) clearTimeout(idleRef.current)
   }, [])
-
-  const wordCount = lastContentRef.current.trim() ? lastContentRef.current.trim().split(/\s+/).length : 0
 
   return (
     <div style={{ height: '100vh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
