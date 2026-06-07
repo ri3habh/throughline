@@ -1,0 +1,40 @@
+{
+  "name": "throughline",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.102.0",
+    "@tiptap/extension-bubble-menu": "^3.26.0",
+    "@tiptap/pm": "^3.26.0",
+    "@tiptap/react": "^3.26.0",
+    "@tiptap/starter-kit": "^3.26.0",
+    "d3": "^7.9.0",
+    "formdata-node": "^6.0.3",
+    "mammoth": "^1.12.0",
+    "next": "14.2.29",
+    "pdf-parse": "^2.4.5",
+    "pg": "^8.21.0",
+    "react": "^18",
+    "react-dom": "^18",
+    "voyageai": "^0.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/d3": "^7.4.3",
+    "@types/node": "^25.9.2",
+    "@types/pg": "^8.20.0",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "@vitejs/plugin-react": "^6.0.2",
+    "typescript": "^5",
+    "vitest": "^4.1.8"
+  }
+}
