@@ -23,7 +23,7 @@ export async function seed() {
     await db.query(
       `INSERT INTO chunks (content, embedding, source, document_title, document_author, document_year, tags)
        VALUES ($1, $2::vector, 'curated', $3, $4, $5, $6)`,
-      [p.content, JSON.stringify(embedding), p.title, p.author, p.year, p.tags]
+      [p.content, `[${embedding.join(',')}]`, p.title, p.author, p.year, p.tags]
     )
   }
   console.log(`[db] seeded ${PASSAGES.length} passages`)

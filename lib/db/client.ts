@@ -1,4 +1,4 @@
-import { Pool } from 'pg'
+import { Pool, QueryResult } from 'pg'
 
 let pool: Pool | null = null
 
@@ -10,5 +10,5 @@ export function getDb(): Pool {
 }
 
 export const db = {
-  query: (text: string, params?: unknown[]) => getDb().query(text, params),
+  query: <T = unknown>(text: string, params?: unknown[]) => getDb().query<T>(text, params),
 }
